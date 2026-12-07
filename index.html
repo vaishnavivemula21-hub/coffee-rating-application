@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Rating Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <div class="coffee-icon">☕</div>
+            <p class="eyebrow">YOUR DAILY COFFEE POLL</p>
+            <h1>Coffee Rating Application</h1>
+            <p class="subtitle">Which coffee is your favourite? Cast your vote!</p>
+        </header>
+
+        <section class="coffee-grid" aria-label="Coffee choices">
+            {% for coffee in coffees %}
+            <article class="coffee-card">
+                <div class="drink-icon">{{ coffee.emoji }}</div>
+                <h2>{{ coffee.name }}</h2>
+                <p class="description">{{ coffee.description }}</p>
+                <div class="vote-count">
+                    <strong>{{ coffee.votes }}</strong>
+                    <span>{{ 'vote' if coffee.votes == 1 else 'votes' }}</span>
+                </div>
+                <form action="{{ url_for('vote', coffee_id=coffee.id) }}" method="POST">
+                    <button type="submit">Vote for {{ coffee.name }}</button>
+                </form>
+            </article>
+            {% endfor %}
+        </section>
+
+        <footer>Votes are saved in a local SQLite database.</footer>
+    </main>
+</body>
+</html>
